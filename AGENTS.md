@@ -132,6 +132,15 @@ O arco é o mesmo do rtex (`~/projetos/rtex/README.md`, Decisões), esticado par
    (seção Retenção) antes de gravar o avatar; o crítico sai com erro desde a explicavideos 2.27.11. Seguir com a nota fraca
    só com ordem do dono, com `CRITICO_SEGUE=1` e a nota no storyboard.
    `labels`: **≤ 4 em `kind: compare`, ≤ 5 nas demais**, curtos. Fecha com CTA "inema ponto club".
+4b. **Folha de material por cena (1.10.1, dono 28/11/2026: "faça eles, documenta em lição e vamos rodar novamente").**
+   Antes do storyboard e do avatar, uma tabela em `$OUT/material.md`: cena → o que a fala promete → o arquivo que MOSTRA
+   isso de verdade (print, clipe cortado, render, clipe feito com código, tela do kit). Cena de prova/resultado/demo
+   precisa de arquivo real e forte, não de card de código nem de ilustração genérica. Faltou → PRODUZA ANTES de escrever
+   o `CONTINUAR.md` (render curto, clipe three.js, print novo, imagem Codex marcada como ilustração). A fase 2 não cria
+   material que não está aqui. Liste os arquivos reais em `$OUT/media/material.json`
+   (`{"itens":[{"arquivo":"<nome>","real":true}]}`): sem ele o `checar_material` não mede o real.
+   (filme-blender lives4, 28/11: a prova era um robô cinza de rodas soltas e os estilos eram só imagens paradas; o
+   vigia tentou 2 vezes, nota 6 e 6, porque o que faltava era material, não montagem.)
 5. **Prévia para o dono**: storyboard (cena → fala → prints). Esperar o "pode fazer".
 6. **Config explicavideos**: copiar `modelos/config-v1.json` e `modelos/config-v2.json` para
    `~/projetos/explicavideos/examples/<id>.json` e `<id>-v2.json` (trocar `<ID>`, `<OUT>`, `whisper_prompt`
@@ -152,8 +161,15 @@ O arco é o mesmo do rtex (`~/projetos/rtex/README.md`, Decisões), esticado par
    + promessa de 3–6 palavras) e, na frase "neste vídeo eu explico…", uma grade-prévia do conteúdo com um quadro "no fim: …"
    (gatilho de atenção). O roteiro de fala deve anunciar o que vem logo no começo.
    Validar: `ferramentas/validar_visual.py $OUT/roteiro/pt.json $OUT/visual/pt-b*.json` → `OK`.
+   **Mesma imagem no máximo 6 vezes** (voltando depois de outra; re-enquadrar seguido não conta): o
+   `checar_material visual` reprova 7+ (explicavideos 2.38.15).
 10. **Render v2**: `setup_output.py` → copiar `visual/*.json` para `v2/visual-v2/` → `build_block.py N --strict`
-    (zero warnings) → `run_lane.sh 1 2 …` → `assemble_languages.py`. Final: `v2/final/<id>-pt.mp4`.
+    (zero warnings) → **portões antes do render (explicavideos 2.38.15):**
+    `python3 ~/projetos/explicavideos/engine/v2/checar_material.py visual $OUT/v2` → `visual ok` e
+    `python3 ~/projetos/explicavideos/engine/v2/qa_viral.py --previa=$OUT/v2/final/pt-b01 --pasta=$OUT` → "prévia APROVADA"
+    (~1 min, mesma régua do QA final; reprovou → troque as imagens fracas que ele lista e rode de novo; nota que não sobe
+    = falta material: volte ao 4b) → `run_lane.sh 1 2 …` → `assemble_languages.py`. Final: `v2/final/<id>-pt.mp4`.
+    No `CONTINUAR.md` da fase 2, escreva esses dois comandos e diga que material ela pode produzir sozinha (com teto).
 11. **Conferir quadros** (folha de 11 quadros espalhados) antes de entregar: rosto alheio, texto cortado, sobreposição.
 12. **Entregar**: bot v3 (`ferramentas/enviar_bot_v3.mjs`, ≤ 49 MB → cópia 720p) e/ou YouTube
     (`~/projetos/yt-pubx/yt-pubx publicar … --dry-run`, olhar thumb, publicar com `--plano`).

@@ -2,6 +2,7 @@
 
 | data | o que quebrou | proteção |
 |---|---|---|
+| 2026-11-28 | filme-blender lives4: 16:9 e 9:16 com nota 6 no QA de apelo nas 2 tentativas do vigia; a prova era um robô cinza de rodas soltas, os estilos eram só imagens paradas e um card voltou 9 vezes. Faltava MATERIAL, e o vigia só podia remontar | 4b folha de material por cena + `media/material.json` antes do CONTINUAR; `checar_material visual` (imagem que volta 7+ reprova) e `qa_viral --previa` (apelo antes do render, ~1 min) no passo 10 (explicavideos 2.38.15); vigia para quando a nota não sobe e lista o material que falta |
 | 2026-11-07 | Webcam coberta com `delogo` deixou quadrado cinza em página branca/laranja; `drawbox` com a cor medida saiu em tom diferente (conversão de cor) | `cortar.py --preencher`: fundo liso → faixa de 8 px do próprio fundo esticada sobre a caixa (cor idêntica); senão delogo. Caixa com folga para a sombra da webcam |
 | 2026-10-24 | 9:16 viral com peças do explicativo cortou à direita; `foco` de diagrama cortou nó da borda | 9:16 de explicativo: config v2 + `aspect 9:16` sem viral; diagrama com nó em x ≤ 0,2 ou ≥ 0,8 sem `foco`; rótulo do núcleo curto |
 | 2026-10-20 | ia-crescendo: "refazvideo" virou vídeo viral com artes novas e telas redesenhadas; nada das animações e exemplos do original (dono reprovou) + 15 min transcrevendo na CPU com legenda do YT disponível | `modo clipes` como padrão para referência animada: trechos do próprio original (`ferramentas/clipes/`); texto pela legenda do YouTube primeiro |
