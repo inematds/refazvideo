@@ -22,6 +22,16 @@ Caso real completo: `exemplos/decisions-jev/` (vídeo publicado: https://www.you
   `<out>/conteudo/` e, se o kit sair antes, o bilhete da fase 2 (`CONTINUAR.md`) manda conferir `<out>/conteudo/`
   e integrar ao kit + guia PT/EN/ES + card "atualizado" no portal. (claude-edita-seu-video: o artifact chegou
   depois e o kit ficou sem ele até o dono perguntar.)
+- **Foco = o interesse do público, não o que eu consigo provar (1.11.1, D33, dono 28/11/2026: "provar é bom, mas
+  isso tem de ser apenas uma parte dos projetos; tem de ter um foco de interesse do público. Quando dou o ângulo,
+  temos de focar nisso").** Ordem de quem manda no foco: (1) o `foco:` do pedido, citado; (2) a NOVIDADE da
+  referência (o que mudou, o lançamento, o número); (3) só então o meu ângulo, que complementa e nunca substitui.
+  A prova (teste, demo, kit) é uma parte do vídeo, não a chamada. No `chamada.json`: `origem: "refazvideo"`,
+  `noticia` (1 frase) + `noticia_palavras` (1–3) e, se o pedido tiver `foco:`, `foco` (citado) + `foco_palavras`;
+  o `checar_chamada.py` (explicavideos 2.39.15) reprova se essas palavras faltarem no núcleo/manchete, no
+  `titulo_youtube` ou na fala até ~25 s. Vale para o 16:9, o short e o kit/guia/portal/Telegram.
+  (docker-do-agente, 27/11: a novidade era o "novo Docker" de 19/11 e eu fiz "teste da fronteira/senhas" porque
+  era o que eu provava; o dono pegou.)
 - **Rosto do apresentador original nunca aparece.** A webcam muda de lugar entre os trechos do vídeo: conferir
   **cada print** e cobrir com `preparar_print.py --cobrir` (modo `linha`, continua o fundo da tela; caixa incluindo a
   sombra). Blur vira mancha; bloco liso fica evidente. Conferir com uma folha dos prints antes do render.
@@ -121,7 +131,7 @@ O arco é o mesmo do rtex (`~/projetos/rtex/README.md`, Decisões), esticado par
    (modelo: `exemplos/decisions-jev/roteiro-pt.json`). Reescrever, não traduzir frase a frase. ~150 palavras/min.
    **Re-tese da abertura (1.6.1, D20, dono 12/11/2026: "não adianta estar claro e correto se não chama atenção, não mexe
    na dor ou desejo").** A referência abre do jeito do autor dela (muitas vezes técnico ou de inventário); a abertura do
-   refeito é NOSSA. Antes do roteiro, grave `$OUT/chamada.json` (publico_ja_sabe, dor_ou_desejo, quem, nucleo, por_que_importa, metodo,
+   refeito é NOSSA. Antes do roteiro, grave `$OUT/chamada.json` (origem, noticia + noticia_palavras, foco + foco_palavras se o pedido tiver `foco:` — D33 acima; publico_ja_sabe, dor_ou_desejo, quem, nucleo, por_que_importa, metodo,
    formato — `fim_da_perda`/`autoridade` são os formatos de quem já sabe do assunto, D32; regra `~/projetos/inema-design/regras/chamada.md`): nos primeiros ~15 s a dor ou o desejo de quem assiste, em
    "você"; com método, o nome dito até ~20 s e no fecho; os termos técnicos ficam no meio, explicados. Fecho: pergunta de
    verdade + "no inema ponto club", nunca "comenta PALAVRA" nem "me pede o link". Portão antes do avatar:

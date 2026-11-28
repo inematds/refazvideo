@@ -1,6 +1,7 @@
 # Pedido de vídeo
 
 - **Assunto:** <do que o vídeo novo trata, em 1–2 frases>
+- **Foco:** <opcional: o que o público tem de ver na chamada, ex.: "o que mudou no Docker". Vence o ângulo do agente (D33)>
 - **Referência:** <URL do vídeo (YouTube etc.) ou arquivo local>
 - **Idioma:** pt (termos técnicos ficam em inglês)
 - **Não citar na fala:** <autor/canal/pessoas>
