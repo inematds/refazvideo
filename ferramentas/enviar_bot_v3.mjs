@@ -13,8 +13,10 @@ const [file, legenda = ''] = args;
 // 🔴 REPROVADO + motivo na legenda e botão vermelho; aviso vai com 🟡. Antes, três shorts reprovados chegaram ao bot em silêncio.
 const qaArq = [file, file.replace(/-(720p|bot)(?=\.mp4$)/, '')].map((f) => f + '.qa.json').find((f) => existsSync(f));
 const qa = qaArq ? JSON.parse(readFileSync(qaArq, 'utf8')) : null;
-const reprovado = qa && qa.ok === false;
-const selo = !qa ? '' : reprovado ? `🔴 REPROVADO NO QA — ${qa.motivo || 'ver relatório'} — NÃO publicado no YouTube\n\n`
+// 30/11/2026: reprovado no apelo mas aceito pela regra do Nei (21/11, 3ª tentativa) já vai publicar — não perguntar "Publico assim?"
+const aceito = qa && qa.ok === false && qa.aceito_pela_regra;
+const reprovado = qa && qa.ok === false && !aceito;
+const selo = !qa ? '' : aceito ? `🔵 QA do apelo nota ${aceito.nota ?? '?'} — aceito pela regra (tentativa ${aceito.tentativa ?? '?'}), já vai publicar\n\n` : reprovado ? `🔴 REPROVADO NO QA — ${qa.motivo || 'ver relatório'} — NÃO publicado no YouTube\n\n`
   : qa.aviso ? `🟡 QA com aviso — ${qa.aviso}\n\n` : '';
 const caption = selo + legenda;
 const dry = process.argv.includes('--dry-run');
@@ -60,6 +62,7 @@ if (capN.length <= 1024) await fetch(base + 'editMessageCaption', { method: 'POS
 console.log('enviado message_id', r.result.message_id, reprovado ? (fd.has('reply_markup') ? '· 🔴 com botão' : '· 🔴 sem botão (API recusou)') : '');
 // Aviso curto de fim, separado da legenda, para o Nei saber que acabou.
 const oQue = (legenda.split('\n')[0] || basename(file)).slice(0, 200);
-const fim = reprovado ? `🔴 Terminei, mas REPROVADO no QA (msg ${mid}): ${oQue} — ${qa.motivo}. Publico assim?` : `${qa?.aviso ? '🟡' : '✅'} Terminei: ${oQue} (msg ${mid})`;
+const fim = reprovado ? `🔴 Terminei, mas REPROVADO no QA (msg ${mid}): ${oQue} — ${qa.motivo}. Publico assim?` : aceito ? `🔵 Terminei: ${oQue} (msg ${mid}) — QA do apelo nota ${aceito.nota ?? '?'}, aceito pela regra; segue para publicar, não precisa responder.`
+  : `${qa?.aviso ? '🟡' : '✅'} Terminei: ${oQue} (msg ${mid})`;
 await fetch(base + 'sendMessage', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: fim }) });
 console.log(`Terminei: enviei ${basename(file)} (msg ${mid})`);
