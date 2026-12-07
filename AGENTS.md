@@ -113,6 +113,19 @@ Regras de visual e portões: `~/projetos/explicavideos/engine/v2/PADRAO-VIRAL.md
 
 O arco é o mesmo do rtex (`~/projetos/rtex/README.md`, Decisões), esticado para 2–5 min.
 
+## Na caixa da VPS (inemaccbot-vps, sem GPU) — 1.11.2, dono 07/12/2026
+
+O container `inema-motores` ([inemaccbot-vps](https://github.com/inematds/inemaccbot-vps)) não tem GPU nem o
+inemavox; os passos abaixo são os MESMOS, a caixa troca as peças por baixo ("mesmo recurso dos outros motores"):
+- `inemavox/baixar_v1.py` e `inemavox/transcrever_v1.py` são os substitutos da caixa (mesma linha de comando e
+  mesmas saídas): baixar = yt-dlp; transcrever = Whisper residente `127.0.0.1:7871` (Groq turbo), idioma detectado.
+  `--whisper-model` é ignorado. Whisper local na VPS foi descartado (memória).
+- O render do explicavideos usa a 7871 sozinho (`EXPLICA_TRANSCRITOR=residente` no container); não mexa no
+  `transcriber` do `config-v1.json`.
+- Imagem (gancho, ilustração): Codex `image_gen`, nunca flux2-klein/inemaimg (não existem lá).
+- YouTube bloqueia a VPS ("not a bot"): vale o `ERRO: YouTube bloqueou a VPS` do prompt do bot e pare.
+Como saber que está na caixa: existe `/usr/local/bin/inema-whisper-groq`.
+
 ## Passo a passo
 
 1. **Baixar e transcrever a referência** (inemavox):
@@ -171,7 +184,7 @@ O arco é o mesmo do rtex (`~/projetos/rtex/README.md`, Decisões), esticado par
 9. **Visual v2** `visual/pt-bNN.json` (contrato em `~/projetos/explicavideos/engine/v2/AUTHORING.md`; modelo em
    `exemplos/decisions-jev/`). Cada `at` é um trecho literal de 1–5 palavras da fala daquela cena; repetido → `"trecho#2"`.
    Trocar o visual a cada ≤ 10 s. Ilustração: `media` com `calm: true` (dissolve, imagem inteira) e re-enquadramento da mesma imagem com `cont`+`from`, zoom ≤ 1,25 (o Nei reprovou choque e close que corta texto, 09/10). `label` de `media` **≤ 40 caracteres**.
-   **Abertura obrigatória:** cena 1 começa com shot `hook` em `"at": "@start"` (imagem de impacto gerada no flux2-klein local
+   **Abertura obrigatória:** cena 1 começa com shot `hook` em `"at": "@start"` (imagem de impacto gerada no flux2-klein local — na caixa da VPS, Codex `image_gen`
    + promessa de 3–6 palavras) e, na frase "neste vídeo eu explico…", uma grade-prévia do conteúdo com um quadro "no fim: …"
    (gatilho de atenção). O roteiro de fala deve anunciar o que vem logo no começo.
    Validar: `ferramentas/validar_visual.py $OUT/roteiro/pt.json $OUT/visual/pt-b*.json` → `OK`.
