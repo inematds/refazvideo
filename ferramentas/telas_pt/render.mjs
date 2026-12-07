@@ -1,7 +1,7 @@
 // Renderiza cada telas-pt/NN-*.html em todas as etapas -> media/pt/NN-<slug>-sK.png (2052x1080).
 // Uso: node render.mjs [filtro]
 import { createRequire } from 'node:module';
-import { readdirSync, mkdirSync } from 'node:fs';
+import { readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
@@ -26,6 +26,13 @@ try {
       await page.evaluate((n) => window.setStep(n), k);
       const png = join(out, f.replace('.html', `-s${k}.png`));
       await page.screenshot({ path: png });
+      // Caixa de cada [data-caixa="id"] visível, 0–1 na imagem -> <png>.caixas.json. O explicavideos lê isso no
+      // destaque {"el": "id"} (2.41.17): a caixa sai do próprio elemento, nunca de número digitado no olho.
+      const caixas = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-caixa]')]
+        .filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden')
+        .map((e) => { const r = e.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+          return [e.dataset.caixa, [r.left / W, r.top / H, r.width / W, r.height / H].map((v) => +v.toFixed(4))]; })));
+      if (Object.keys(caixas).length) writeFileSync(png.replace(/\.png$/, '.caixas.json'), JSON.stringify(caixas, null, 1));
     }
     // Texto que vaza do quadro ou elementos fora da tela
     const vaza = await page.evaluate(() => [...document.querySelectorAll('.b,.t,.foot,.title span')]
