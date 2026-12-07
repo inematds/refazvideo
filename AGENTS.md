@@ -127,6 +127,10 @@ O arco é o mesmo do rtex (`~/projetos/rtex/README.md`, Decisões), esticado par
    `ferramentas/telas_pt/` para `$OUT/telas-pt/`, escrever um `NN-<slug>.html` por tela (modelo: `exemplo-*.html`;
    elementos com `data-step` montam em etapas, `data-ate` some depois), `node render.mjs` → `media/pt/NN-<slug>-sK.png`
    (2052×1080, Excalifont com acentos). Conferir numa folha antes do storyboard. Sem print original → sem webcam para cobrir.
+   **Destaque = elemento, nunca número no olho (07/12/2026, dono: "quando marca os bots ele marca errado", YGtC8lUZ4gA).**
+   Toda tela feita em HTML (inclusive um `render.mjs` próprio da pasta) sai pelo `render.mjs` do kit ou copia o bloco
+   dele que grava `<png>.caixas.json`; o alvo do destaque leva `data-caixa="id"` e o visual usa `{"el": "id", "at": …}`.
+   Tela em `media/pt|en|es/` com destaque e sem `.caixas.json` vira aviso no `build_block --strict` do explicavideos (2.41.17).
 4. **Roteiro** `roteiro/pt.json`: lista de cenas `{chapter,title,kind,labels,takeaway,source,speech,svg:null}`
    (modelo: `exemplos/decisions-jev/roteiro-pt.json`). Reescrever, não traduzir frase a frase. ~150 palavras/min.
    **Re-tese da abertura (1.6.1, D20, dono 12/11/2026: "não adianta estar claro e correto se não chama atenção, não mexe
