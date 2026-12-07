@@ -113,9 +113,9 @@ Regras de visual e portões: `~/projetos/explicavideos/engine/v2/PADRAO-VIRAL.md
 
 O arco é o mesmo do rtex (`~/projetos/rtex/README.md`, Decisões), esticado para 2–5 min.
 
-## Na caixa da VPS (inemaccbot-vps, sem GPU) — 1.11.2, dono 07/12/2026
+## Na caixa da VPS (inemaccbot-vps-docker, sem GPU) — 1.11.2, dono 07/12/2026
 
-O container `inema-motores` ([inemaccbot-vps](https://github.com/inematds/inemaccbot-vps)) não tem GPU nem o
+O container `inema-motores` ([inemaccbot-vps-docker](https://github.com/inematds/inemaccbot-vps-docker)) não tem GPU nem o
 inemavox; os passos abaixo são os MESMOS, a caixa troca as peças por baixo ("mesmo recurso dos outros motores"):
 - `inemavox/baixar_v1.py` e `inemavox/transcrever_v1.py` são os substitutos da caixa (mesma linha de comando e
   mesmas saídas): baixar = yt-dlp; transcrever = Whisper residente `127.0.0.1:7871` (Groq turbo), idioma detectado.
