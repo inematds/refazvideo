@@ -45,6 +45,27 @@ Caso real completo: `exemplos/decisions-jev/` (vídeo publicado: https://www.you
 - Nada de API sem autorização explícita (exceto o que o dono liberar). Publicar no YouTube só quando pedido.
 - Tetos sempre: `systemd-run --user --scope -p MemoryMax=16G -p MemorySwapMax=0` em render/transcrição.
 
+## Lote com kit: o kit vai ao portal na hora; o vídeo entra depois (1.11.4, dono 09/12/2026)
+
+- **Kit, guia PT/EN/ES, portal e tópico do Telegram NÃO esperam o YouTube.** Assim que o kit passar nos testes, faça o
+  guia e publique no portal (`atualiza-portal`) e no Telegram na mesma sessão da fase 1, ou num bilhete próprio
+  que não dependa de link. Regra de 05/11: "pode publicar no portal antes e depois atualizar o vídeo nele".
+- **Os vídeos entram depois, num bilhete separado (`embed/`)**, um por peça que for saindo da fila do x3:
+  embed no guia (3 idiomas), linha "🎬 Vídeo" nos READMEs e o vídeo no quadro de vídeos do portal. Nunca amarrar
+  guia/portal à chegada de TODAS as URLs: com o x3, um Short pode ficar dias na fila.
+- Caso: lote homografo (confere-link, 08/12). O bilhete `link/` esperava as 3 URLs, o Short do lives3 ficou na fila,
+  o vigia desistiu em 8 h e o kit ficou fora do portal, sem guia, até o dono perguntar.
+
+## Shorts do lote: mesmo assunto, gatilho no quadro 0 (1.11.4, dono 09/12/2026)
+
+- Short que promove o vídeo e o kit **fala do MESMO assunto do 16:9, com o nome dele** (ex.: "Ataque homográfico:
+  você sabe o que é? O golpe das letras que te enganam"). Ângulo diferente = público diferente, nunca tema diferente.
+- O quadro 0 e a 1ª frase dizem o nome do golpe/assunto + o gatilho (pergunta direta, medo de perder dinheiro ou
+  curiosidade); o kit entra como "o kit para você conferir o golpe que pode levar o seu dinheiro".
+- Reprovado pelo dono: s3 abriu com "Esse link de loja que chegou no seu WhatsApp pode ser falso…" e s4 com
+  "Nunca mais deixe alguém entrar no seu cadastro como apple ponto com…" — sem o nome do assunto, a entrada
+  não atrai e o s4 fugiu para "cadastro do seu sistema". O 16:9 ("Qual desses dois endereços é falso?") acertou.
+
 ## Pastas
 
 `OUT=~/projetos/output/explica-<id-do-video>/` com `src/ frames/ media/ roteiro/ visual/ preview/ v1/ v2/`.
