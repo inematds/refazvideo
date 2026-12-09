@@ -14,6 +14,9 @@ Caso real completo: `exemplos/decisions-jev/` (vídeo publicado: https://www.you
   Só pôr crédito se o pedido disser explicitamente.
   **Exceção — teste/experimento de outra pessoa** (dono, 23/11/2026, Nate e os 4 modelos do Claude): a fala abre com
   "o influenciador <NOME> fez um vídeo testando… e eu analiso aqui com você". O teste não é nosso; nunca narrá-lo como se fosse.
+  **Só vale para TESTE COMPARATIVO de outra pessoa** (ex.: modelos lado a lado), quando o resultado do teste é a notícia.
+  Lançamento de produto em que o autor só demonstra (ex.: Nano Banana 3, 08/12/2026, dono: "nao quero q cita o nate, nao tem
+  sentido") → **não citar**: fala impessoal ("sites feitos com o X e o Y"), sem "eu fiz". Na dúvida, não cite.
 - **Material extra do pedido (artifact, guia, zip, PDF do autor) entra SEMPRE no kit e no guia, sem as fontes**
   (dono, 27/11/2026: "deixar integrado sempre sem as fontes"). É entrada obrigatória, igual à transcrição: ler antes
   do kit; reescrever em PT com as nossas palavras (prompts, regras, números de regra), tirando autor, comunidade,

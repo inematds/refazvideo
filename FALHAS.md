@@ -1,3 +1,4 @@
+| 2026-12-07 | Shorts Tesla 2027 fecharam com "Grátis no inema ponto club" logo depois do produto (parece que o chip/robô é grátis); a trava do l7 não pausou o item de redes porque o x3 escreveu "redes 5236" e ela procurava "rs" | regra chamada §4 ("grátis" diz o que é grátis) + corte por ffmpeg; trava passa a casar "redes\|rs" | prompt \| infra |
 | 2026-12-07 | "Qual bot você vai usar?" (YGtC8lUZ4gA, lives1): no início as caixas que marcam os 4 bots caíram em cima do título — x/y/w/h digitados no olho (y 0,13) num PNG renderizado de HTML, os bots estavam em y 0,30; o motor aceitava qualquer número | `build_block.check_highlights` (2.41.17): destaque `{"el": id}` pega a caixa do `<imagem>.caixas.json` gravado pelo `telas_pt/render.mjs` (`data-caixa`); número que não cobre ≥ 85 % de um elemento vira aviso no `--strict` | prompt + infra |
 | 2026-11-28 | avatares.sh do Placar: `"${@:-a b c}"` virou uma palavra só, nada enviado e `mkdir -p $OUT` sem aspas criou pastas soltas no ~ | Padrão com `[ $# -eq 0 ] && set -- a b c` e caminhos entre aspas; conferir o log do 1º ciclo antes de seguir | prompt |
 | 2026-11-27 | Claude App 16:9: render v1 morreu com o processo pai (scope da sessão do continua) e pt-b01 ficou failed | Render em `systemd-run --user --unit` independente; zerar pt-b01 no production.json antes de repetir | infra |
@@ -22,6 +23,8 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2026-11-30 | MAGI-2 lives4: build_block leu `visual-v2/pt-b01.json` e eu copiei `viral-pt-b01.json` (molde do placar usa outro nome); strict acusou falta de gancho | Copiar o visual como `visual-v2/<key>.json` | prompt |
+| 2026-11-30 | MAGI-2 lives4: prévia do QA de apelo reprovou 3× (6, 6, 7 com 1 público): bignum/ranking aparecem como '0.' ou barra sozinha no snapshot, clipes escuros, capa com avatar 'meia' cortando a manchete | Versus de preço desenhado em PNG estático, clipes clareados (eq gamma), capa com avatar 'mini', telas reais (blog, prompt, motor do kit); 4ª prévia 7 com 2 públicos | prompt |
 | 2026-11-19 | Revisões anteriores do kit UI reprovaram comportamento e números mudaram depois do roteiro | Revisar o kit antes do avatar, congelar medida.json e narrar apenas números estáveis; última nota independente 6, quatro defeitos corrigidos com testes e sem nova rodada | prompt |
 | 2026-11-19 | codex exec de imagem pode travar aguardando entrada | Acrescentar < /dev/null; arte gerada pela assinatura e copiada localmente antes do uso | infra |
 | 2026-11-15 | Áudio do modo clipes saiu em-18,67LUFS porque o motor só normaliza reel | Normalizar entrega em2passadas para-14LUFS e medir de novo; passou-14,31 | infra |
