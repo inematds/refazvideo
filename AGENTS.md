@@ -179,9 +179,10 @@ Como saber que está na caixa: existe `/usr/local/bin/inema-whisper-groq`.
    `python3 ~/projetos/explicavideos/engine/v2/checar_chamada.py $OUT --roteiro $OUT/roteiro/pt.json --sem-titulo` → `chamada ok`.
    O título do YouTube sai do `nucleo`, sem contagem de inventário.
    Atenção (não só forma): `python3 ~/projetos/explicavideos/engine/v2/critico_chamada.py $OUT --roteiro $OUT/roteiro/pt.json`
-   (nota ≥ 7 e as 5 perguntas sim; use o `melhorar`, até 2 rodadas). Não passou na 2ª = PARA: reescreva com outro gatilho
-   (seção Retenção) antes de gravar o avatar; o crítico sai com erro desde a explicavideos 2.27.11. Seguir com a nota fraca
-   só com ordem do dono, com `CRITICO_SEGUE=1` e a nota no storyboard.
+   (explicavideos 2.42.19, dono 12/12/2026: só ENGANO barra — afirma o que a fala desmente, promete o que não entrega ou foge
+   do pedido). Antes, grave o texto do pedido e o canal em `$OUT/pedido.json` (`{"pedido": "…", "canais": ["livesN"]}`).
+   `chamada engana` → corrija o trecho apontado; 3 versões barradas = PARA e leva ao dono. Passou com sugestões → aplique o
+   `melhorar` no máximo UMA vez, se deixa a abertura mais clara ou forte; não reescreva por causa da nota.
    `labels`: **≤ 4 em `kind: compare`, ≤ 5 nas demais**, curtos. Fecha com CTA "inema ponto club".
 4b. **Folha de material por cena (1.10.1, dono 28/11/2026: "faça eles, documenta em lição e vamos rodar novamente").**
    Antes do storyboard e do avatar, uma tabela em `$OUT/material.md`: cena → o que a fala promete → o arquivo que MOSTRA
