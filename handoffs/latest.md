@@ -3,7 +3,6 @@
 Cada linha é um assunto em andamento: leia o snapshot do assunto que for continuar. Gravado por handoff-grava.py.
 
 <!-- handoff-indice:inicio -->
-- `refazvideo-1dtviedyv8-lives4` · handoffs/history/2026-12-14T163527Z-refazvideo-1dtviedyv8-lives4.md · 14/12 13:35
 - `refazvideo-dreamina-lives1` · handoffs/history/2026-12-13T055325Z-refazvideo-dreamina-lives1.md · 13/12 02:53
 <!-- handoff-indice:fim -->
 
@@ -17,6 +16,6 @@ Fora dos abertos: o /prime não lista. Gravar um handoff com o mesmo slug volta 
 
 ---
 
-Mais recente: `handoffs/history/2026-12-14T163527Z-refazvideo-1dtviedyv8-lives4.md` — 2026-12-14 — refazvideo de um reel do Facebook para o lives4 (job #207176)
+Mais recente: `handoffs/history/2026-12-13T055325Z-refazvideo-dreamina-lives1.md` — 2026-12-13 — refazvideo _9VY0V6pWEM (Dreamina CLI): fase 1 feita, fase 2 no vigia
 
 O conteúdo de cada trabalho fica no snapshot citado: abra o do assunto que for continuar (o /prime faz isso).
