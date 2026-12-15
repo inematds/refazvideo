@@ -26,6 +26,16 @@ desejo de quem assiste nos primeiros segundos, o nome do método, o fecho com pe
 mostra um storyboard para aprovação, gera o avatar no HeyGen **só depois do "pode fazer"**, renderiza,
 confere quadros e entrega (Telegram e/ou YouTube). O formulário do pedido está em `modelos/pedido.md`.
 
+## O processo, do início ao fim
+
+1. 🧠 Pedido: `refazvideo <link> <canal>` no bot ou no terminal (assunto + referência).
+2. 🤖 Baixar e transcrever pelo inemavox (`baixar_v1.py`, `transcrever_v1.py`) e checar os fatos (`fatos.md`).
+3. 🤖 Roteiro com a chamada (`checar_chamada.py`, `critico_chamada.py`), visual v2 e avatar pelo estúdio HeyGen.
+4. ⚙️ Render e QA (`checar_material.py`, `qa_viral.py`) e revisor independente.
+5. ⚙️ Fila do x3 no canal pedido (`<OUT>/x3.json`); o timer do x3 publica no YouTube e nas redes.
+6. ⚙️ Projeto: o timer `refazvideo-projeto` (a cada 20 min) faz o vídeo publicado virar projeto (kit, guia PT/EN/ES,
+   portal e Telegram) com `~/projetos/wifi/vigia-comum/projeto_conferir.py --vigia refazvideo`.
+
 ## Conteúdo
 
 | pasta | o quê |

@@ -45,6 +45,19 @@ Caso real completo: `exemplos/decisions-jev/` (vídeo publicado: https://www.you
 - Nada de API sem autorização explícita (exceto o que o dono liberar). Publicar no YouTube só quando pedido.
 - Tetos sempre: `systemd-run --user --scope -p MemoryMax=16G -p MemorySwapMax=0` em render/transcrição.
 
+## Todo refazvideo vira projeto (1.12.4, dono 15/12/2026)
+
+- Nei: "faz o projeto da kodak e liga no refazvideo". Vídeo do refazvideo não termina na fila do x3: vira projeto
+  (incluir num que já existe do mesmo assunto, ou novo) + guia PT/EN/ES + card no portal + tópico no Telegram.
+- Pedido "só o vídeo" / "sem kit" vale para a sessão de produção: ela não precisa fazer o kit. O projeto sai depois,
+  sozinho: o timer `refazvideo-projeto` (a cada 20 min, `~/projetos/wifi/vigia-comum/projeto_conferir.py --vigia
+  refazvideo`) pega `<OUT>/x3.json` com o YouTube feito e roda `vigia-comum/projeto.sh` (recibo em
+  `<OUT>/projeto/RESULTADO.json`, aviso no v3). Pula a pasta que já tem `embed/` (lote com kit) ou cujo vídeo já está
+  no portal.
+- Grupo do Telegram, título do post ou outro pedido do Nei para o projeto: escrever em `<OUT>/projeto/instrucoes.md`
+  na fase 1 (o timer lê). Primeiro caso: Kodak/microfilme (explica-1DTViEDyv8) → INEMA.INFRA, "Segurança dos seus
+  dados por 500 anos".
+
 ## Lote com kit: o kit vai ao portal na hora; o vídeo entra depois (1.11.4, dono 09/12/2026)
 
 - **Kit, guia PT/EN/ES, portal e tópico do Telegram NÃO esperam o YouTube.** Assim que o kit passar nos testes, faça o
