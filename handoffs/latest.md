@@ -3,8 +3,8 @@
 Cada linha é um assunto em andamento: leia o snapshot do assunto que for continuar. Gravado por handoff-grava.py.
 
 <!-- handoff-indice:inicio -->
+- `refazvideo-cao-jato` · handoffs/history/2026-12-16T203618Z-refazvideo-cao-jato.md · 16/12 17:36
 - `promo-imersao-anexos` · handoffs/history/2026-12-14T163722Z-promo-imersao-anexos.md · 14/12 13:37
-- `refazvideo-dreamina-lives1` · handoffs/history/2026-12-13T055325Z-refazvideo-dreamina-lives1.md · 13/12 02:53
 <!-- handoff-indice:fim -->
 
 ## Parados (sem handoff há mais de 3 dias)
@@ -12,11 +12,12 @@ Cada linha é um assunto em andamento: leia o snapshot do assunto que for contin
 Fora dos abertos: o /prime não lista. Gravar um handoff com o mesmo slug volta o assunto para os abertos; `--fechado` tira daqui. Snapshots continuam em handoffs/history/.
 
 <!-- handoff-parados:inicio -->
+- `refazvideo-dreamina-lives1` · handoffs/history/2026-12-13T055325Z-refazvideo-dreamina-lives1.md · 13/12 02:53
 - `claude-duet-lote` · handoffs/history/2026-12-11T064440Z-claude-duet-lote.md · 11/12 03:44
 <!-- handoff-parados:fim -->
 
 ---
 
-Mais recente: `handoffs/history/2026-12-14T163722Z-promo-imersao-anexos.md` — 2026-12-14 — promocionais da imersão esperando resposta do Nei
+Mais recente: `handoffs/history/2026-12-16T203618Z-refazvideo-cao-jato.md` — 2026-12-16 — refazvideo cão robô com jato (lives6), fase 1
 
 O conteúdo de cada trabalho fica no snapshot citado: abra o do assunto que for continuar (o /prime faz isso).
