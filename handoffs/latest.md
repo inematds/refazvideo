@@ -3,7 +3,6 @@
 Cada linha é um assunto em andamento: leia o snapshot do assunto que for continuar. Gravado por handoff-grava.py.
 
 <!-- handoff-indice:inicio -->
-- `refazvideo-cao-jato` · handoffs/history/2026-12-16T203618Z-refazvideo-cao-jato.md · 16/12 17:36
 - `promo-imersao-anexos` · handoffs/history/2026-12-14T163722Z-promo-imersao-anexos.md · 14/12 13:37
 <!-- handoff-indice:fim -->
 
@@ -18,6 +17,6 @@ Fora dos abertos: o /prime não lista. Gravar um handoff com o mesmo slug volta 
 
 ---
 
-Mais recente: `handoffs/history/2026-12-16T203618Z-refazvideo-cao-jato.md` — 2026-12-16 — refazvideo cão robô com jato (lives6), fase 1
+Mais recente: `handoffs/history/2026-12-14T163722Z-promo-imersao-anexos.md` — 2026-12-14 — promocionais da imersão esperando resposta do Nei
 
 O conteúdo de cada trabalho fica no snapshot citado: abra o do assunto que for continuar (o /prime faz isso).
