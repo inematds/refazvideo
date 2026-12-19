@@ -71,6 +71,10 @@ Caso real completo: `exemplos/decisions-jev/` (vídeo publicado: https://www.you
 
 ## Shorts do lote: mesmo assunto, gatilho no quadro 0 (1.11.4, dono 09/12/2026)
 
+- **Todo lote leva também o 9:16 de promoção do projeto, um Short por canal pedido, no MESMO lote (1.12.5, dono
+  19/12/2026: "os videos sempre devem ser tambem em 9x16 como promocao do projeto").** Formato não dito ≠ só 16:9;
+  o promocional (D38) não fica "para depois dos embeds". Peças 16:9 + Shorts no mesmo `rodar.sh`, um vigia `embed-<canal>s/`
+  por Short (`guia_videos.py vincular … --tipo short`). Caso: consultoria-evolucao saiu só com 3 × 16:9.
 - Short que promove o vídeo e o kit **fala do MESMO assunto do 16:9, com o nome dele** (ex.: "Ataque homográfico:
   você sabe o que é? O golpe das letras que te enganam"). Ângulo diferente = público diferente, nunca tema diferente.
 - O quadro 0 e a 1ª frase dizem o nome do golpe/assunto + o gatilho (pergunta direta, medo de perder dinheiro ou
