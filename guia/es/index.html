@@ -194,7 +194,7 @@
   </div>
   <div class="tw" style="margin-top:26px"><table>
     <tr><th>Etapa</th><th>Quién la hace</th><th>Qué consume</th><th>Dónde se cambia el modelo</th></tr>
-    <tr><td>Descargar y transcribir el material de referencia</td><td>⚙️ Programa y Whisper local</td><td class="mut">tarjeta gráfica o procesador</td><td><code>INEMA_TRANSCRICAO_MOTOR</code> elige quién la hace y <code>INEMA_TRANSCRICAO_MODELO</code>, el modelo</td></tr>
+    <tr><td>Descargar y transcribir el material de referencia</td><td>⚙️ Un programa lo descarga; ⚙️ Whisper local o, si lo eliges, 🔌 la API de Groq o de Gemini</td><td class="mut">tarjeta gráfica o procesador. Groq y Gemini son servicios externos que pueden cobrar por uso</td><td><code>INEMA_TRANSCRICAO_MOTOR</code> elige quién la hace y <code>INEMA_TRANSCRICAO_MODELO</code>, el modelo</td></tr>
     <tr><td>Guion, gancho y plan de las pantallas</td><td>🧠 Claude (o Codex, si lo abres ahí)</td><td class="mut">cuota de la suscripción</td><td>En la terminal se usa el modelo de la sesión abierta. En el bot se usa <code>INEMA_CLAUDE_EXECUTOR</code></td></tr>
     <tr><td>Revisión de la apertura</td><td>🧠 Codex o Claude, según cuál esté seleccionado</td><td class="mut">cuota de la suscripción, 3 lecturas por ronda</td><td><code>INEMA_CRITICO_MOTOR</code> y <code>INEMA_CRITICO_MODELO</code>. El modelo de respaldo está fijado en el código</td></tr>
     <tr><td>Capturas de pantalla, cortes y vista previa</td><td>⚙️ Programa</td><td class="mut">nada</td><td>no usa modelo</td></tr>
@@ -243,7 +243,7 @@
     <h3>Descargar, transcribir y ver el video</h3>
     <p>La referencia va a <code>~/projetos/output/explica-&lt;id&gt;/</code>. Las hojas muestran un cuadro cada 6 s, numerado, para elegir las pantallas útiles.</p>
 <pre><span class="k">python3</span> ~/projetos/inemavox/baixar_v1.py --url <span class="s">"&lt;URL&gt;"</span> --outdir $OUT/src --quality 1080p
-<span class="k">python3</span> ~/projetos/inemavox/transcrever_v1.py --in $OUT/src/video.mp4 --outdir $OUT/src --whisper-model large-v3
+<span class="k">python3</span> ~/projetos/inemavox/transcrever_v1.py --in $OUT/src/video.mp4 --outdir $OUT/src
 <span class="k">ferramentas/extrair_frames.sh</span> $OUT   <span class="c"># → frames/sheet*.jpg</span></pre>
   </div></div>
 

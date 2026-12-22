@@ -194,7 +194,7 @@
   </div>
   <div class="tw" style="margin-top:26px"><table>
     <tr><th>Step</th><th>What does it</th><th>What it uses</th><th>Where to change the model</th></tr>
-    <tr><td>Download and transcribe the reference</td><td>⚙️ Software and local Whisper</td><td class="mut">GPU or CPU</td><td><code>INEMA_TRANSCRICAO_MOTOR</code> selects what handles it, and <code>INEMA_TRANSCRICAO_MODELO</code> selects the model</td></tr>
+    <tr><td>Download and transcribe the reference</td><td>⚙️ Software downloads it; ⚙️ Local Whisper or, if you choose it, 🔌 the Groq or Gemini API</td><td class="mut">GPU or CPU. Groq and Gemini are external services that may charge based on usage</td><td><code>INEMA_TRANSCRICAO_MOTOR</code> selects what handles it, and <code>INEMA_TRANSCRICAO_MODELO</code> selects the model</td></tr>
     <tr><td>Script, hook, and plan for the on-screen visuals</td><td>🧠 Claude (or Codex if you open the project there)</td><td class="mut">Subscription quota</td><td>In the terminal, the model in your current session. Through the bot, <code>INEMA_CLAUDE_EXECUTOR</code>.</td></tr>
     <tr><td>Review the opening</td><td>🧠 Codex or Claude, whichever is selected</td><td class="mut">Subscription quota, 3 reviews per round</td><td><code>INEMA_CRITICO_MOTOR</code> and <code>INEMA_CRITICO_MODELO</code>. The fallback model is set in the code.</td></tr>
     <tr><td>Screenshots, cuts, and preview</td><td>⚙️ Software</td><td class="mut">None</td><td>no model used</td></tr>
@@ -243,7 +243,7 @@
     <h3>Download, transcribe and watch the video</h3>
     <p>The reference goes to <code>~/projetos/output/explica-&lt;id&gt;/</code>. The contact sheets show one numbered frame every 6 s, so you can pick the useful screens.</p>
 <pre><span class="k">python3</span> ~/projetos/inemavox/baixar_v1.py --url <span class="s">"&lt;URL&gt;"</span> --outdir $OUT/src --quality 1080p
-<span class="k">python3</span> ~/projetos/inemavox/transcrever_v1.py --in $OUT/src/video.mp4 --outdir $OUT/src --whisper-model large-v3
+<span class="k">python3</span> ~/projetos/inemavox/transcrever_v1.py --in $OUT/src/video.mp4 --outdir $OUT/src
 <span class="k">ferramentas/extrair_frames.sh</span> $OUT   <span class="c"># → frames/sheet*.jpg</span></pre>
   </div></div>
 

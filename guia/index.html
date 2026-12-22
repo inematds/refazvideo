@@ -194,7 +194,7 @@
   </div>
   <div class="tw" style="margin-top:26px"><table>
     <tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
-    <tr><td>Baixar e transcrever a referência</td><td>⚙️ Programa e Whisper local</td><td class="mut">placa de vídeo ou processador</td><td><code>INEMA_TRANSCRICAO_MOTOR</code> escolhe quem faz e <code>INEMA_TRANSCRICAO_MODELO</code>, o modelo</td></tr>
+    <tr><td>Baixar e transcrever a referência</td><td>⚙️ Programa baixa; ⚙️ Whisper local ou, se você escolher, 🔌 API da Groq ou do Gemini</td><td class="mut">placa de vídeo ou processador; Groq e Gemini são serviços externos e podem cobrar por uso</td><td><code>INEMA_TRANSCRICAO_MOTOR</code> escolhe quem faz e <code>INEMA_TRANSCRICAO_MODELO</code>, o modelo</td></tr>
     <tr><td>Roteiro, chamada e plano das telas</td><td>🧠 Claude (ou Codex, se você abrir nele)</td><td class="mut">cota da assinatura</td><td>no terminal: o modelo da sessão aberta; pelo bot: <code>INEMA_CLAUDE_EXECUTOR</code></td></tr>
     <tr><td>Crítica da abertura</td><td>🧠 Codex ou Claude, o que estiver escolhido</td><td class="mut">cota da assinatura, 3 leituras por rodada</td><td><code>INEMA_CRITICO_MOTOR</code> e <code>INEMA_CRITICO_MODELO</code>; a reserva é fixa no código</td></tr>
     <tr><td>Prints, cortes e prévia</td><td>⚙️ Programa</td><td class="mut">nada</td><td>não usa modelo</td></tr>
@@ -243,7 +243,7 @@
     <h3>Baixar, transcrever e ver o vídeo</h3>
     <p>A referência vai para <code>~/projetos/output/explica-&lt;id&gt;/</code>. As folhas mostram um quadro a cada 6 s, numerado, para escolher as telas úteis.</p>
 <pre><span class="k">python3</span> ~/projetos/inemavox/baixar_v1.py --url <span class="s">"&lt;URL&gt;"</span> --outdir $OUT/src --quality 1080p
-<span class="k">python3</span> ~/projetos/inemavox/transcrever_v1.py --in $OUT/src/video.mp4 --outdir $OUT/src --whisper-model large-v3
+<span class="k">python3</span> ~/projetos/inemavox/transcrever_v1.py --in $OUT/src/video.mp4 --outdir $OUT/src
 <span class="k">ferramentas/extrair_frames.sh</span> $OUT   <span class="c"># → frames/sheet*.jpg</span></pre>
   </div></div>
 
