@@ -99,6 +99,11 @@
   .phase .d span{color:var(--mut);font-size:.92rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
+  /* mapa "O que gasta IA" (#custos): no celular cada etapa vira um bloco */
+  #custos .tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px} #custos table{width:100%;border-collapse:collapse;font-size:.92rem}
+  #custos th,#custos td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top} #custos tr:last-child td{border-bottom:none}
+  #custos th{font-family:Sora;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--amb);background:var(--bg2)} #custos code{overflow-wrap:anywhere}
+  @media(max-width:540px){#custos tr:first-child{display:none} #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)} #custos tr:last-child{border-bottom:none} #custos td{display:block;padding:1px 0;border:0} #custos td:first-child{font-family:Sora;font-weight:700}}
 </style>
 </head>
 <body>
@@ -176,6 +181,35 @@
     <span>Conferir quadros</span><span class="arr">→</span>
     <span>Entrega</span>
   </div>
+</div></section>
+
+<section id="custos"><div class="wrap">
+  <span class="chip">O que gasta IA</span>
+  <h2>Onde entra IA, onde é só programa e onde tem API</h2>
+  <p class="sub">Na configuração padrão, refazer um vídeo não gera cobrança de IA por chamada: a IA roda nas assinaturas do Claude, do Codex e do HeyGen. O resto são programas na sua máquina e serviços de entrega.</p>
+  <div class="grid g3">
+    <div class="card"><h3>🧠 IA por assinatura</h3><p>Escreve o roteiro, dá nota à abertura e ao visual, cria imagens, grava o avatar e comanda a montagem. Gasta a cota, o limite de uso que já vem no seu plano.</p></div>
+    <div class="card"><h3>⚙️ Programa na sua máquina</h3><p>Baixa a referência, transforma fala em texto, prepara os prints, sincroniza as telas com a voz e grava o vídeo. Não gasta cota: usa só o seu computador.</p></div>
+    <div class="card"><h3>🔌 API de serviço</h3><p>Baixa o avatar pronto, envia ao Telegram e publica no YouTube e, se o canal usar, nas redes. Nenhuma delas é de modelo de texto.</p></div>
+  </div>
+  <div class="tw" style="margin-top:26px"><table>
+    <tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+    <tr><td>Baixar e transcrever a referência</td><td>⚙️ Programa e Whisper local</td><td class="mut">placa de vídeo ou processador</td><td><code>--whisper-model</code>, no comando do <code>AGENTS.md</code>; sem essa opção, vale <code>INEMA_TRANSCRICAO_MODELO</code></td></tr>
+    <tr><td>Roteiro, chamada e plano das telas</td><td>🧠 Claude (ou Codex, se você abrir nele)</td><td class="mut">cota da assinatura</td><td>no terminal: o modelo da sessão aberta; pelo bot: <code>INEMA_CLAUDE_EXECUTOR</code></td></tr>
+    <tr><td>Crítica da abertura</td><td>🧠 Codex ou Claude, o que estiver escolhido</td><td class="mut">cota da assinatura, 3 leituras por rodada</td><td><code>INEMA_CRITICO_MOTOR</code> e <code>INEMA_CRITICO_MODELO</code>; a reserva é fixa no código</td></tr>
+    <tr><td>Prints, cortes e prévia</td><td>⚙️ Programa</td><td class="mut">nada</td><td>não usa modelo</td></tr>
+    <tr><td>Imagens de impacto</td><td>🧠 Codex</td><td class="mut">cota da assinatura</td><td><code>INEMA_CODEX_IMAGEM</code>, que o <code>modelos.sh aplicar</code> copia para o <code>model</code> do Codex</td></tr>
+    <tr><td>Avatar</td><td>🧠 HeyGen cria, 🔌 API baixa</td><td class="mut">cota da assinatura do HeyGen, só depois do seu "pode fazer"; baixar não gasta crédito</td><td>não se aplica</td></tr>
+    <tr><td>Retomada depois do avatar: ajusta as telas, comanda a montagem e corrige o que a nota apontar</td><td>🧠 Claude, em sessão nova aberta por um programa</td><td class="mut">cota da assinatura</td><td><code>INEMA_CLAUDE_EXECUTOR</code>; se você continuar no terminal, o modelo da sessão aberta</td></tr>
+    <tr><td>Tempo das palavras do avatar</td><td>⚙️ Whisper local</td><td class="mut">placa de vídeo ou processador</td><td><code>whisper_model</code>, na configuração do vídeo; sem essa linha, o padrão é fixo no código</td></tr>
+    <tr><td>Transcrição sem placa de vídeo: referência e avatar (opcional)</td><td>🔌 API da Groq</td><td class="mut">serviço externo, pode cobrar por uso</td><td>em servidor, vale para as duas; se faltar <code>transcriber</code> na configuração, só para o avatar. Modelo fixo no código</td></tr>
+    <tr><td>Montagem, som e gravação do vídeo</td><td>⚙️ Programa</td><td class="mut">tempo de máquina</td><td>não usa modelo</td></tr>
+    <tr><td>Nota do visual, antes e depois da gravação</td><td>🧠 Codex ou Claude, o que estiver escolhido</td><td class="mut">cota da assinatura, 3 leituras por rodada</td><td><code>INEMA_CRITICO_MOTOR</code> e <code>INEMA_CRITICO_MODELO</code></td></tr>
+    <tr><td>Envio ao bot (opcional)</td><td>🔌 API do Telegram</td><td class="mut">não gasta cota de IA</td><td>não usa modelo</td></tr>
+    <tr><td>Título, descrição, capa e publicação (opcional)</td><td>🧠 Codex escreve e desenha o que faltar, 🔌 API do YouTube publica</td><td class="mut">cota da assinatura; a API do YouTube tem limite por dia</td><td>textos: <code>metadados</code>, no <code>ia.yaml</code> do yt-pubx; capa pela fila: <code>INEMA_CODEX_IMAGEM</code>; capa pelo yt-pubx direto: <code>capa</code>, no mesmo <code>ia.yaml</code></td></tr>
+    <tr><td>Projeto e guia do vídeo publicado (opcional)</td><td>🧠 Claude, chamado por um programa agendado</td><td class="mut">cota da assinatura</td><td><code>INEMA_CLAUDE_TOPO</code></td></tr>
+  </table></div>
+  <p class="mut" style="margin-top:16px">Os nomes que começam com <code>INEMA_</code> ficam no arquivo central <code>~/.config/inema/modelos.env</code>; <code>metadados</code> e <code>capa</code>, no <code>~/.config/yt-pubx/ia.yaml</code>; e <code>whisper_model</code>, na configuração de cada vídeo no explicavideos. São fixos no código o modelo de reserva do crítico e o padrão do Whisper na montagem.</p>
 </div></section>
 
 <section id="pre"><div class="wrap">

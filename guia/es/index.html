@@ -99,6 +99,11 @@
   .phase .d span{color:var(--mut);font-size:.92rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
+  /* mapa "O que gasta IA" (#custos): no celular cada etapa vira um bloco */
+  #custos .tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px} #custos table{width:100%;border-collapse:collapse;font-size:.92rem}
+  #custos th,#custos td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top} #custos tr:last-child td{border-bottom:none}
+  #custos th{font-family:Sora;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--amb);background:var(--bg2)} #custos code{overflow-wrap:anywhere}
+  @media(max-width:540px){#custos tr:first-child{display:none} #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)} #custos tr:last-child{border-bottom:none} #custos td{display:block;padding:1px 0;border:0} #custos td:first-child{font-family:Sora;font-weight:700}}
 </style>
 </head>
 <body>
@@ -176,6 +181,35 @@
     <span>Revisar cuadros</span><span class="arr">→</span>
     <span>Entrega</span>
   </div>
+</div></section>
+
+<section id="custos"><div class="wrap">
+  <span class="chip">Qué consume cuota de IA</span>
+  <h2>Dónde se usa IA, dónde basta un programa y dónde se usa una API</h2>
+  <p class="sub">Con la configuración predeterminada, rehacer un video no genera cargos de IA por llamada. La IA se usa a través de las suscripciones de Claude, Codex y HeyGen. El resto se hace con programas en tu computadora y servicios de entrega.</p>
+  <div class="grid g3">
+    <div class="card"><h3>🧠 IA por suscripción</h3><p>Escribe el guion, evalúa la apertura y el aspecto visual, crea imágenes, graba el avatar y dirige el montaje. Consume parte de la cuota de uso incluida en tu plan.</p></div>
+    <div class="card"><h3>⚙️ Programa en tu computadora</h3><p>Descarga el material de referencia, convierte la voz en texto, prepara las capturas de pantalla, sincroniza las pantallas con la voz y graba el video. Solo usa tu computadora, así que no consume cuota.</p></div>
+    <div class="card"><h3>🔌 API de servicio</h3><p>Descarga el avatar terminado, lo envía a Telegram y publica en YouTube y en las redes sociales que use el canal. Ninguna de estas API usa un modelo de texto.</p></div>
+  </div>
+  <div class="tw" style="margin-top:26px"><table>
+    <tr><th>Etapa</th><th>Quién la hace</th><th>Qué consume</th><th>Dónde se cambia el modelo</th></tr>
+    <tr><td>Descargar y transcribir el material de referencia</td><td>⚙️ Programa y Whisper local</td><td class="mut">tarjeta gráfica o procesador</td><td><code>--whisper-model</code> en el comando de <code>AGENTS.md</code>. Si omites esa opción, se usa <code>INEMA_TRANSCRICAO_MODELO</code></td></tr>
+    <tr><td>Guion, gancho y plan de las pantallas</td><td>🧠 Claude (o Codex, si lo abres ahí)</td><td class="mut">cuota de la suscripción</td><td>En la terminal se usa el modelo de la sesión abierta. En el bot se usa <code>INEMA_CLAUDE_EXECUTOR</code></td></tr>
+    <tr><td>Revisión de la apertura</td><td>🧠 Codex o Claude, según cuál esté seleccionado</td><td class="mut">cuota de la suscripción, 3 lecturas por ronda</td><td><code>INEMA_CRITICO_MOTOR</code> y <code>INEMA_CRITICO_MODELO</code>. El modelo de respaldo está fijado en el código</td></tr>
+    <tr><td>Capturas de pantalla, cortes y vista previa</td><td>⚙️ Programa</td><td class="mut">nada</td><td>no usa modelo</td></tr>
+    <tr><td>Imágenes de impacto</td><td>🧠 Codex</td><td class="mut">cuota de la suscripción</td><td><code>INEMA_CODEX_IMAGEM</code>. El comando <code>modelos.sh aplicar</code> copia su valor al campo <code>model</code> de Codex</td></tr>
+    <tr><td>Avatar</td><td>🧠 HeyGen lo crea, 🔌 la API lo descarga</td><td class="mut">cuota de la suscripción de HeyGen, solo cuando das el visto bueno. La descarga no consume créditos</td><td>no aplica</td></tr>
+    <tr><td>Reanudación después del avatar: ajusta las pantallas, dirige el montaje y corrige los problemas detectados en la evaluación</td><td>🧠 Claude, en una sesión nueva que abre un programa</td><td class="mut">cuota de la suscripción</td><td><code>INEMA_CLAUDE_EXECUTOR</code>. Si continúas en la terminal, se usa el modelo de la sesión abierta</td></tr>
+    <tr><td>Marcas de tiempo de las palabras del avatar</td><td>⚙️ Whisper local</td><td class="mut">tarjeta gráfica o procesador</td><td><code>whisper_model</code> en la configuración del video. Si falta esa línea, se usa el valor predeterminado que está fijado en el código</td></tr>
+    <tr><td>Transcripción sin tarjeta gráfica: referencia y avatar (opcional)</td><td>🔌 API de Groq</td><td class="mut">servicio externo que puede cobrar por uso</td><td>En una instalación en servidor, se usa para ambas. Si falta <code>transcriber</code> en la configuración, solo para el avatar. El modelo está fijado en el código</td></tr>
+    <tr><td>Montaje, sonido y grabación del video</td><td>⚙️ Programa</td><td class="mut">tiempo de procesamiento</td><td>no usa modelo</td></tr>
+    <tr><td>Evaluación del aspecto visual, antes y después de la grabación</td><td>🧠 Codex o Claude, según cuál esté seleccionado</td><td class="mut">cuota de la suscripción, 3 lecturas por ronda</td><td><code>INEMA_CRITICO_MOTOR</code> y <code>INEMA_CRITICO_MODELO</code></td></tr>
+    <tr><td>Envío al bot (opcional)</td><td>🔌 API de Telegram</td><td class="mut">no consume cuota de IA</td><td>no usa modelo</td></tr>
+    <tr><td>Título, descripción, portada y publicación (opcional)</td><td>🧠 Codex escribe y diseña lo que falte, 🔌 la API de YouTube publica</td><td class="mut">cuota de la suscripción. La API de YouTube tiene un límite diario</td><td>Los textos se configuran en <code>metadados</code>, dentro del archivo <code>ia.yaml</code> de yt-pubx. Si usas la cola de publicación, la portada se configura en <code>INEMA_CODEX_IMAGEM</code>. Si usas yt-pubx directamente, se configura en <code>capa</code>, en el mismo archivo <code>ia.yaml</code></td></tr>
+    <tr><td>Proyecto y guía del video publicado (opcional)</td><td>🧠 Claude, que se ejecuta mediante un programa con horario programado</td><td class="mut">cuota de la suscripción</td><td><code>INEMA_CLAUDE_TOPO</code></td></tr>
+  </table></div>
+  <p class="mut" style="margin-top:16px">Los nombres que empiezan con <code>INEMA_</code> están en el archivo central <code>~/.config/inema/modelos.env</code>. Las opciones <code>metadados</code> y <code>capa</code> están en <code>~/.config/yt-pubx/ia.yaml</code>, y <code>whisper_model</code> está en la configuración de cada video en explicavideos. El modelo de respaldo para las evaluaciones y el modelo predeterminado de Whisper para el montaje están fijados en el código.</p>
 </div></section>
 
 <section id="pre"><div class="wrap">
