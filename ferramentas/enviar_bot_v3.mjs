@@ -5,6 +5,7 @@
 //   ffmpeg -i final.mp4 -vf scale=1280:720 -c:v libx264 -b:v 850k -maxrate 1100k -bufsize 2200k -c:a aac -b:a 96k -movflags +faststart final-720p.mp4
 import { readFileSync, writeFileSync, existsSync, statSync, openAsBlob } from 'node:fs';
 import { basename } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { carregarEnv, lerConfig, validarTokenTelegram } from '/home/nmaldaner/projetos/openpcbotv3/dist/config/env.js';
 
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -23,6 +24,12 @@ const dry = process.argv.includes('--dry-run');
 if (!file || !existsSync(file)) throw new Error('Arquivo não encontrado: ' + file);
 const receipt = file + '.envio-v3.json';
 if (existsSync(receipt)) { console.log('já enviado:', readFileSync(receipt, 'utf8')); process.exit(0); }
+// 22/12/2026 (Nei: "não quero receber avisos que está sendo feito ou terminou no v3"): aviso em .txt/.log passa pelo filtro único
+// (wifi/scripts/aviso_relevante.py; sai 10 = fica só no registro). Vídeo, imagem e documento seguem normais.
+if (!dry && /\.(txt|log)$/i.test(file) && process.env.AVISA_SEMPRE !== '1') {
+  const f = spawnSync('python3', [`${process.env.HOME}/projetos/wifi/scripts/aviso_relevante.py`, caption], { encoding: 'utf8', timeout: 15_000 });
+  if (f.status === 10) { console.log('guardado no registro, não foi ao v3:', (f.stdout || '').trim()); process.exit(0); }
+}
 const mb = statSync(file).size / 1048576;
 if (mb > 49) throw new Error(`${mb.toFixed(1)} MB > 49 MB (limite do bot API)`);
 
@@ -60,9 +67,10 @@ const mid = r.result.message_id;
 const capN = (caption ? caption + '\n' : '') + `msg ${mid}`;
 if (capN.length <= 1024) await fetch(base + 'editMessageCaption', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, message_id: mid, caption: capN, ...(r.result.reply_markup ? { reply_markup: r.result.reply_markup } : {}) }) });
 console.log('enviado message_id', r.result.message_id, reprovado ? (fd.has('reply_markup') ? '· 🔴 com botão' : '· 🔴 sem botão (API recusou)') : '');
-// Aviso curto de fim, separado da legenda, para o Nei saber que acabou.
+// Aviso curto de fim, separado da legenda. Desde 22/12/2026 só o REPROVADO (é pergunta: "Publico assim?"): o arquivo que
+// chegou já mostra que terminou. AVISA_SEMPRE=1 volta a mandar todos.
 const oQue = (legenda.split('\n')[0] || basename(file)).slice(0, 200);
 const fim = reprovado ? `🔴 Terminei, mas REPROVADO no QA (msg ${mid}): ${oQue} — ${qa.motivo}. Publico assim?` : aceito ? `🔵 Terminei: ${oQue} (msg ${mid}) — QA do apelo nota ${aceito.nota ?? '?'}, aceito pela regra; segue para publicar, não precisa responder.`
   : `${qa?.aviso ? '🟡' : '✅'} Terminei: ${oQue} (msg ${mid})`;
-await fetch(base + 'sendMessage', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: fim }) });
+if (reprovado || process.env.AVISA_SEMPRE === '1') await fetch(base + 'sendMessage', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: fim }) });
 console.log(`Terminei: enviei ${basename(file)} (msg ${mid})`);
