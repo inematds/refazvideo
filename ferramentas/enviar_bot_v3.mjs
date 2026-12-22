@@ -24,9 +24,9 @@ const dry = process.argv.includes('--dry-run');
 if (!file || !existsSync(file)) throw new Error('Arquivo não encontrado: ' + file);
 const receipt = file + '.envio-v3.json';
 if (existsSync(receipt)) { console.log('já enviado:', readFileSync(receipt, 'utf8')); process.exit(0); }
-// 22/12/2026 (Nei: "não quero receber avisos que está sendo feito ou terminou no v3"): aviso em .txt/.log passa pelo filtro único
-// (wifi/scripts/aviso_relevante.py; sai 10 = fica só no registro). Vídeo, imagem e documento seguem normais.
-if (!dry && /\.(txt|log)$/i.test(file) && process.env.AVISA_SEMPRE !== '1') {
+// 22/12/2026 (Nei: "não quero receber avisos que está sendo feito ou terminou no v3"): aviso de rotina (aviso*.txt, espera*.txt, status*.txt, *.log) passa pelo filtro único
+// (wifi/scripts/aviso_relevante.py; sai 10 = fica só no registro). Entrega pedida (relatorio.txt, vídeo, imagem, documento) segue normal.
+if (!dry && /(^|\/)((aviso|espera|esperando|status|fase)[^/]*\.txt|[^/]*\.log)$/i.test(file) && process.env.AVISA_SEMPRE !== '1') {
   const f = spawnSync('python3', [`${process.env.HOME}/projetos/wifi/scripts/aviso_relevante.py`, caption], { encoding: 'utf8', timeout: 15_000 });
   if (f.status === 10) { console.log('guardado no registro, não foi ao v3:', (f.stdout || '').trim()); process.exit(0); }
 }
