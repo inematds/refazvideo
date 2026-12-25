@@ -25,6 +25,13 @@ Caso real completo: `exemplos/decisions-jev/` (vídeo publicado: https://www.you
   `<out>/conteudo/` e, se o kit sair antes, o bilhete da fase 2 (`CONTINUAR.md`) manda conferir `<out>/conteudo/`
   e integrar ao kit + guia PT/EN/ES + card "atualizado" no portal. (claude-edita-seu-video: o artifact chegou
   depois e o kit ficou sem ele até o dono perguntar.)
+- **O que tinha valor na referência não some (1.13.5, D44, dono 25/12/2026: "como vc nao descartar, se na origem isso tinha
+  valor e foi discutindo isso, e a diferenca e grande").** Antes do foco, mapear TODAS as partes da referência em
+  `~/projetos/output/<repo>-guia/ORIGEM.json` (tempo, onde entrou no guia, prova). O foco decide ordem e destaque, não o que
+  desaparece. Parte só sai se for falsa, repetida ou proibida; com 10% ou mais do vídeo, só com o sim do dono. Comparação de
+  3 ou mais itens vira tabela no guia. "Outro projeto cobre" → resumo com link; número duvidoso → conferir ou dizer "não
+  confirmado". Trava: `~/projetos/wifi/scripts/cobertura_origem.py <repo>`, chamada pelo `pronto-para-revisar.py`.
+  (ia-local-vale-a-pena: um terço do vídeo comparava modelos por máquina, foi para as telas do vídeo e ficou fora do guia.)
 - **Foco = o interesse do público, não o que eu consigo provar (1.11.1, D33, dono 28/11/2026: "provar é bom, mas
   isso tem de ser apenas uma parte dos projetos; tem de ter um foco de interesse do público. Quando dou o ângulo,
   temos de focar nisso").** Ordem de quem manda no foco: (1) o `foco:` do pedido, citado; (2) a NOVIDADE da
@@ -173,7 +180,8 @@ Como saber que está na caixa: existe `/usr/local/bin/inema-whisper-groq`.
    `python3 ~/projetos/inemavox/baixar_v1.py --url <URL> --outdir $OUT/src --quality 1080p`
    `python3 ~/projetos/inemavox/transcrever_v1.py --in $OUT/src/video.mp4 --outdir $OUT/src` (motor, modelo e reserva: `INEMA_TRANSCRICAO_*`)
 2. **Ver o vídeo**: `ferramentas/extrair_frames.sh $OUT` → folhas `frames/sheet*.jpg` (1 quadro a cada 6 s,
-   numerados). Escolher os tempos com telas úteis (slides, demos, tabelas).
+   numerados). Escolher os tempos com telas úteis (slides, demos, tabelas). Aqui já nasce o `ORIGEM.json`: uma linha por parte
+   da referência (capítulos do YouTube ajudam), ANTES de escolher o foco do kit e do guia.
 3. **Prints**: `ffmpeg -ss <t> -i src/video.mp4 -frames:v 1 media/raw-<t>.png`, depois
    `ferramentas/preparar_print.py` — `--cobrir x,y,w,h` (webcam/rosto) e `--pad` (slide estreito → 2052×1080
    para caber no quadro 1330×700 do shot `media`).
