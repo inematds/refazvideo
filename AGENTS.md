@@ -78,6 +78,11 @@ Caso real completo: `exemplos/decisions-jev/` (vídeo publicado: https://www.you
 
 ## Shorts do lote: mesmo assunto, gatilho no quadro 0 (1.11.4, dono 09/12/2026)
 
+- **Canal e grupo sem nome no pedido: a sessão acha (1.13.6, dono 26/12/2026: "quando nao cito lives ou cito apenas lives sem
+  numero vc deve achar, tambem deve achar os grupos apropriados").** Canal pelo público (`~/projetos/promoavatar/docs/publicos.md`,
+  "Público de cada canal"; a lista por tema está em `~/projetos/explicavideos/prompts/bot-ficha.md`), nunca lives1 por falta de número. Grupo pela tabela da
+  skill `postar-telegram`. Os dois combinam: projeto feito com IA para usar = lives8 + INEMA.VIBE. Não perguntar; dizer a
+  escolha e o motivo na entrega.
 - **Todo lote leva também o 9:16 de promoção do projeto, um Short por canal pedido, no MESMO lote (1.12.5, dono
   19/12/2026: "os videos sempre devem ser tambem em 9x16 como promocao do projeto").** Formato não dito ≠ só 16:9;
   o promocional (D38) não fica "para depois dos embeds". Peças 16:9 + Shorts no mesmo `rodar.sh`, um vigia `embed-<canal>s/`
