@@ -1,0 +1,25 @@
+{
+ "versao": 1,
+ "videos": [
+  {
+   "id": "DtzYEeOKa00",
+   "titulo": "refazvideo: explique assuntos novos sem se gravar toda vez, com o seu avatar e a sua voz #shorts",
+   "data": "2027-01-02",
+   "canal": "",
+   "tipo": "short",
+   "formato": "9:16",
+   "idioma": "pt",
+   "fonte": "manual"
+  },
+  {
+   "id": "hjG6ifQvsCQ",
+   "titulo": "refazvideo: um vídeo de referência vira o seu explicativo, com o seu avatar e a sua voz",
+   "data": "2026-12-30",
+   "canal": "",
+   "tipo": "explicativo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "fonte": "manual"
+  }
+ ]
+}
